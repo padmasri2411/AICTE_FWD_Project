@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Padma Sri Bonela — Interactive Portfolio</title>
+  <meta name="description" content="Interactive digital portfolio of Padma Sri Bonela with About, Skills, Projects and Contact sections." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- GSAP for animations (optional) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#7c3aed; --accent2:#06b6d4; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --ff: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue';
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0; font-family:var(--ff); background:linear-gradient(180deg,#071126 0%, var(--bg) 100%); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.4; -webkit-tap-highlight-color:transparent;
+    }
+    .container{max-width:1200px; margin:48px auto; padding:24px}
+    header{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; flex-wrap:wrap}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{height:48px; width:48px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:grid; place-items:center; font-weight:800}
+    .brand h1{font-size:18px; margin:0}
+    .nav{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+    .nav a{color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:10px}
+    .nav a.active, .nav a:hover{color:white; background:var(--glass)}
+    .hero{display:grid; grid-template-columns:1fr 360px; gap:28px; align-items:center; margin-bottom:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:var(--radius); padding:20px; box-shadow:0 6px 20px rgba(2,6,23,0.6); transition:transform .3s ease, box-shadow .3s ease}
+    .card:hover{transform:translateY(-4px); box-shadow:0 8px 28px rgba(2,6,23,0.7)}
+    .intro h2{margin:0 0 8px 0; font-size:28px}
+    .intro p{margin:0 0 12px 0; color:var(--muted)}
+    .badges{display:flex; gap:8px; flex-wrap:wrap}
+    .badge{padding:6px 10px; background:rgba(255,255,255,0.03); border-radius:999px; color:var(--muted); font-size:13px}
+    .avatar{height:100%; min-height:240px; display:flex; align-items:center; justify-content:center; border-radius:12px; overflow:hidden}
+    .avatar img{width:100%; height:100%; object-fit:cover}
+    section{margin-bottom:32px}
+    .section-title{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap}
+    .section-title h3{margin:0}
+    .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px}
+    .skill{background:rgba(255,255,255,0.03); border-radius:12px; padding:16px; text-align:center; transition:transform .3s ease, box-shadow .3s ease}
+    .skill:hover{transform:translateY(-4px); box-shadow:0 8px 24px rgba(2,6,23,0.5)}
+    .skill strong{display:block; font-size:16px; margin-bottom:8px}
+    .level{font-size:14px; color:var(--accent2); font-weight:600; background:rgba(124,58,237,0.1); padding:6px 10px; border-radius:8px; display:inline-block}
+    .projects{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px}
+    .project{padding:18px; border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)); cursor:pointer; transition:transform .3s ease, box-shadow .3s ease; display:flex; flex-direction:column; justify-content:space-between}
+    .project:hover{transform:translateY(-6px); box-shadow:0 10px 30px rgba(2,6,23,0.5)}
+    .project h4{margin:0 0 10px 0; font-size:18px}
+    .project p{margin:0; color:var(--muted); font-size:14px; line-height:1.5}
+    .contact-form{display:grid; gap:8px}
+    .input, textarea{width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit}
+    .btn{display:inline-block; padding:10px 14px; border-radius:10px; background:linear-gradient(90deg,var(--accent),var(--accent2)); color:white; text-decoration:none; border:none; cursor:pointer; transition:opacity .3s ease}
+    .btn:hover{opacity:0.9}
+    footer{color:var(--muted); text-align:center; padding:18px 0}
+    @media (max-width:900px){.hero{grid-template-columns:1fr;} .nav{display:none}}
+    .row{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+    .modal-backdrop{position:fixed; inset:0; display:none; place-items:center; background:rgba(2,6,23,0.7); z-index:60; padding:16px}
+    .modal{width:100%; max-width:760px; background:linear-gradient(180deg, #021026, #061022); padding:24px; border-radius:16px; max-height:90vh; overflow-y:auto}
+    a:focus, button:focus, input:focus, textarea:focus{outline:3px solid rgba(124,58,237,0.18); outline-offset:3px}
+    .mobile-nav{display:none}
+    .hamburger{display:none}
+    @media (max-width:900px){.mobile-nav{display:flex; gap:8px} .hamburger{display:block; background:transparent; border:1px solid rgba(255,255,255,0.04); padding:8px 10px; border-radius:10px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">PB</div>
+        <div>
+          <h1>Padma Sri Bonela</h1>
+          <div style="color:var(--muted); font-size:13px">Computer Science Student • Developer • Tech Enthusiast</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about" class="active">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="C:\Users\SAI RAM\Downloads\AICTE FWD Project\Padma Resume.pdf" id="downloadResume">Resume</a>
+      </nav>
+      <div class="mobile-nav">
+        <button class="hamburger" id="openMenu" aria-label="Open menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card intro" id="about">
+          <h2>Hi — I'm Padma</h2>
+          <p>I'm pursuing my B.Tech in Computer Science at Dr. Lankapalli Bullayya College of Engineering with a CGPA of 9.04. I love working on projects involving AI, data analysis, and web technologies.</p>
+          <div class="badges">
+            <span class="badge">Python Developer</span>
+            <span class="badge">Data Analyst Enthusiast</span>
+            <span class="badge">Open to Collaboration</span>
+          </div>
+          <div style="margin-top:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+            <a class="btn" href="#projects">See projects</a>
+	    <div style="margin-top:8px"><a class="btn" href="https://linkedin.com/in/bonela-padma-sri" target="_blank">LinkedIn</a></div>
+          </div>
+          <div style="margin-top:18px; color:var(--muted); font-size:14px">Tech highlights: Python · C++ · SQL · Power BI · HTML · CSS</div>
+        </div>
+        <div class="card avatar">
+          <img src="C:\Users\SAI RAM\Downloads\AICTE FWD Project\photo.jpg">
+        </div>
+      </section>
+
+      <section id="skills" class="card">
+        <div class="section-title"><h3>Skills</h3></div>
+        <div class="skills-grid">
+          <div class="skill"><strong>Python</strong><span class="level">Intermediate</span></div>
+          <div class="skill"><strong>C++</strong><span class="level">Beginner</span></div>
+          <div class="skill"><strong>SQL</strong><span class="level">Intermediate</span></div>
+          <div class="skill"><strong>Power BI</strong><span class="level">Intermediate</span></div>
+          <div class="skill"><strong>HTML & CSS</strong><span class="level">Intermediate</span></div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-title"><h3>Selected Projects</h3></div>
+        <div class="projects" role="list">
+          <article class="project card" data-title="Cafe Management System" data-tech="C++" data-desc="A comprehensive mini project built in C++ to manage cafe operations. It includes menu handling, billing, order tracking, and inventory management with an easy-to-use interface for small businesses." tabindex="0">
+            <h4>Cafe Management System</h4>
+            <p>Manage cafe operations including billing, orders, and inventory using C++.</p>
+          </article>
+          <article class="project card" data-title="Student Performance Analysis" data-tech="Power BI" data-desc="A data-driven project analyzing student performance using Power BI dashboards. It provides insights into academic trends, subject-wise performance, and predictive analysis to support better decision-making." tabindex="0">
+            <h4>Student Performance Analysis</h4>
+            <p>Interactive Power BI dashboards for student academic insights.</p>
+          </article>
+          <article class="project card" data-title="eCommerce Bridge for Farmers" data-tech="Web Tech" data-desc="A social impact project designed to empower tribal farmers. The solution bridges the gap between farmers and consumers through an eCommerce platform, improving market access and fair pricing." tabindex="0">
+            <h4>eCommerce Bridge</h4>
+            <p>eCommerce solution connecting tribal farmers directly to consumers.</p>
+          </article>
+          <article class="project card" data-title="Chat Bot" data-tech="Wix Studio · IBM WatsonX" data-desc="Developed a conversational chatbot using Wix Studio and IBM WatsonX Studio. It supports customer queries, provides product recommendations, and demonstrates integration of AI into real-world applications." tabindex="0">
+            <h4>Chat Bot</h4>
+            <p>AI-powered chatbot to handle customer interactions and queries.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="card">
+        <div class="section-title"><h3>Contact</h3><div style="color:var(--muted); font-size:13px">Let's connect</div></div>
+        <form class="contact-form" onsubmit="return false;">
+          <input class="input" type="text" placeholder="Your name" required>
+          <input class="input" type="email" placeholder="Your email" required>
+          <textarea class="input" rows="4" placeholder="Message"></textarea>
+          <div class="row">
+            <button class="btn" id="sendBtn" type="button">Send message</button>
+            <a class="btn" href="mailto:padmasri2411@gmail.com" style="background:transparent; border:1px solid rgba(255,255,255,0.06);">Email Me</a>
+          </div>        
+          <div id="formMsg" style="color:var(--muted); font-size:13px"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-hidden="true">
+    <div class="modal card" role="document">
+      <button id="closeModal" style="float:right; background:transparent; border:none; color:var(--muted); font-size:20px">✕</button>
+      <h3 id="modalTitle">Project title</h3>
+      <div id="modalTech" style="color:var(--muted); margin-bottom:10px">Tech</div>
+      <p id="modalDesc" style="color:var(--muted)"></p>
+      <div style="margin-top:12px"><a class="btn" id="viewRepo">View repo</a></div>
+    </div>
+  </div>
+
+  <script>
+    const $  = (sel, ctx=document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx=document) => ctx.querySelectorAll(sel);
+    document.getElementById('year').textContent = new Date().getFullYear();
+    if(window.gsap){
+      gsap.from('.card',{duration:0.8, y:20, opacity:0, stagger:0.08, ease:'power3.out'});
+      gsap.from('.nav a',{duration:0.6, y:-6, opacity:0, stagger:0.08, delay:0.1});
+    }
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalTech = document.getElementById('modalTech');
+    const modalDesc = document.getElementById('modalDesc');
+    const viewRepo = document.getElementById('viewRepo');
+    document.querySelectorAll('.project').forEach(p=>{
+      const open = ()=>{
+        modalTitle.textContent = p.dataset.title;
+        modalTech.textContent = p.dataset.tech;
+        modalDesc.textContent = p.dataset.desc;
+        viewRepo.setAttribute('href','#');
+        modal.style.display = 'grid';
+        modal.setAttribute('aria-hidden','false');
+        document.getElementById('closeModal').focus();
+      };
+      p.addEventListener('click', open);
+      p.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') open(); });
+    });
+    document.getElementById('closeModal').addEventListener('click', ()=>{ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); });
+    modal.addEventListener('click', e=>{ if(e.target === modal){ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); } });
+  </script>
+</body>
+</html>
